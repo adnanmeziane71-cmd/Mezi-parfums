@@ -80,8 +80,10 @@ function priceFor(p,size){return sizePrice(p,size)}
 // أحجام Décant متاحة إلى جانب حجم القنينة الأصلي لكل عطر.
 function sizesFor(p){return ['Décant 5ml','Décant 10ml','القنينة الأصلية '+p.fullMl+'ml']}
 function sizePrice(p,size){
-  if(String(size)==='Décant 5ml') return Math.ceil((p.basePrice*5/p.fullMl)/5)*5;
-  if(String(size)==='Décant 10ml') return Math.ceil((p.basePrice*10/p.fullMl)/5)*5;
+  // تسعير Décant يشمل تكلفة العطر والتعبئة والتجهيز وهامش ربح مناسب.
+  // الأسعار تقرّب إلى أقرب 5 دراهم، مع حد أدنى يحمي هامش الربح.
+  if(String(size)==='Décant 5ml') return Math.max(30, Math.ceil(((p.basePrice*5/p.fullMl)*1.6+15)/5)*5);
+  if(String(size)==='Décant 10ml') return Math.max(45, Math.ceil(((p.basePrice*10/p.fullMl)*1.5+20)/5)*5);
   return p.basePrice;
 }
 function imageFailed(img){
