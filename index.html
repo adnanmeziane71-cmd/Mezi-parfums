@@ -73,7 +73,7 @@ const products=[
 {id:9,name:"Harmony Code",brand:"Fragrance World",type:"رجالي",basePrice:169,fullMl:100,img:"https://soghaat.co.uk/cdn/shop/files/Harmony-Code-Perfume-Eau-De-Parfum-100ml-by-Fragrance-World.webp?v=1777402634&width=1445",desc:"عطر رجالي أنيق بطابع عطري خشبي، يجمع الانتعاش والتوابل مع قاعدة دافئة.",notes:"زنجبيل • نيرولي • عسل • ياسمين • زهر البرتقال • صندل • فانيلا • تونكا"},
 {id:10,name:"Fakhar Lattafa Black",brand:"Lattafa",type:"رجالي",basePrice:259,fullMl:100,img:"https://m.magazineluiza.com.br/a-static/420x420/perfume-arabe-fakhar-black-lattafa-masculino-original-100ml/glowgomake/0156/2810be863dd32d57db7241f9d98ef18c.jpeg",desc:"عطر رجالي عصري ومنعش، يجمع الفواكه والتوابل واللافندر مع قاعدة خشبية أنيقة.",notes:"تفاح • برغموت • زنجبيل • لافندر • مريمية • تونكا • أرز"},
 {id:11,name:"Ateeq",brand:"Nusuk",type:"رجالي",basePrice:249,fullMl:100,img:"https://www.fridaycharm.com/cdn/shop/files/ateeq1.jpg?v=1781523620",desc:"عطر غني بتركيبة شرقية أنيقة وقنينة مميزة من Nusuk.",notes:"نفحات عطرية شرقية • توابل • أخشاب • عنبر"}
-
+,
 {id:12,name:"Asad",brand:"Lattafa",type:"رجالي",basePrice:239,fullMl:100,img:"https://epocacosmeticos.vteximg.com.br/arquivos/ids/2321343-800-800/17703161201725.jpg?v=639162687118300000",desc:"عطر رجالي دافئ وقوي بطابع حار وعنبرِي، يجمع الفلفل الأسود والأناناس والتبغ مع القهوة والفانيلا والأخشاب.",notes:"فلفل أسود • أناناس • تبغ • قهوة • إيريس • باتشولي • عنبر • فانيلا"},
 {id:13,name:"Ana Abiyedh",brand:"Lattafa",type:"مشترك",basePrice:219,fullMl:60,img:"https://www.arezzona.com/files/img.php?src=products%2F100176%2Fb36b2ca292080ada4934f54052b7b468.jpg",desc:"عطر مشترك ناعم ونظيف، يجمع الحمضيات والكمثرى مع الفانيلا والمسك والعنبر الجاف.",notes:"برتقال • برغموت • كمثرى • فانيلا • مسك • عنبر جاف"},
 {id:14,name:"Ana Abiyedh Passion",brand:"Lattafa",type:"نسائي",basePrice:259,fullMl:60,img:"https://princesscosmeticsqa.com/cdn/shop/files/lattafa-ana-abiyedh-passion-60ml-ltaf-ana-abyyd-shghf-6382027.jpg?v=1777937829&width=1946",desc:"عطر نسائي فاكهي وغورماند، يمزج فاكهة العاطفة وجوز الهند والكراميل مع الفانيلا والمسك.",notes:"فاكهة العاطفة • زنبق الوادي • جوز الهند • كراميل • فانيلا • مسك"}
@@ -85,10 +85,10 @@ function priceFor(p,size){return sizePrice(p,size)}
 // أحجام Décant متاحة إلى جانب حجم القنينة الأصلي لكل عطر.
 function sizesFor(p){return ['Décant 5ml','Décant 10ml','القنينة الأصلية '+p.fullMl+'ml']}
 function sizePrice(p,size){
-  // تسعير Décant يشمل تكلفة العطر والتعبئة والتجهيز وهامش ربح مناسب.
-  // الأسعار تقرّب إلى أقرب 5 دراهم، مع حد أدنى يحمي هامش الربح.
-  if(String(size)==='Décant 5ml') return Math.max(30, Math.ceil(((p.basePrice*5/p.fullMl)*1.6+15)/5)*5);
-  if(String(size)==='Décant 10ml') return Math.max(45, Math.ceil(((p.basePrice*10/p.fullMl)*1.5+20)/5)*5);
+  // تسعير Décant يشمل قيمة العطر والتعبئة والتجهيز وهامش ربح أفضل.
+  // الأسعار تُقرّب إلى أقرب 5 دراهم للأعلى.
+  if(String(size)==='Décant 5ml') return Math.ceil(((p.basePrice*5/p.fullMl)*2.2 + 15)/5)*5;
+  if(String(size)==='Décant 10ml') return Math.ceil(((p.basePrice*10/p.fullMl)*2.0 + 20)/5)*5;
   return p.basePrice;
 }
 function imageFailed(img){
